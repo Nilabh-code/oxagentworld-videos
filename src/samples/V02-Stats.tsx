@@ -1,4 +1,4 @@
-// V02 — the liked 7+8 stats video, now with sound.
+// V02 — the liked 7+8 stats video, now with sound. A-E = music candidates.
 import {AbsoluteFill} from 'remotion';
 import {ComicBar, ComicSound, ComicSticker, CountNum, HalftoneBg, useSticker} from '../Comic';
 
@@ -8,7 +8,7 @@ const PANELS = [
   {target: 1, label: 'FINE-TUNE A WEEK', bg: '#ff7a18', fg: '#ffffff', rot: -2, start: 152, x: '9%', y: '65%'},
 ];
 
-export const V02Stats = () => {
+const V02Base = (music: string) => () => {
   const sts = PANELS.map((p) => useSticker(p.start));
   const end = useSticker(222);
   return (
@@ -26,7 +26,14 @@ export const V02Stats = () => {
       <ComicSticker bg="#141414" fg="#ffffff" x="16%" y="85%" rot={3} st={end} style={{fontSize: 52, fontWeight: 800, letterSpacing: 2}}>
         @OXAGENTWORLD
       </ComicSticker>
-      <ComicSound pops={[12, 82, 152, 222]} ticks={[26, 96, 166]} whooshBefore={[12, 82, 152]} ding={222} thud={222} />
+      <ComicSound music={music} pops={[12, 82, 152, 222]} ticks={[26, 96, 166]} whooshBefore={[12, 82, 152]} ding={222} thud={222} />
     </AbsoluteFill>
   );
 };
+
+export const V02Stats = V02Base('music.wav');
+export const V02StatsA = V02Base('music-a.mp3');
+export const V02StatsB = V02Base('music-b.mp3');
+export const V02StatsC = V02Base('music-c.mp3');
+export const V02StatsD = V02Base('music-d.mp3');
+export const V02StatsE = V02Base('music-e.mp3');

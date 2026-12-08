@@ -50,16 +50,17 @@ export const ComicBar = ({local, color, window = [14, 62]}: {local: number; colo
   );
 };
 
-export const ComicSound = ({pops = [], ticks = [], ding, thud, whooshBefore = [], musicVolume = 0.5}: {
+export const ComicSound = ({pops = [], ticks = [], ding, thud, whooshBefore = [], musicVolume = 0.5, music = 'music.wav'}: {
   pops?: number[];
   ticks?: number[];
   ding?: number;
   thud?: number;
   whooshBefore?: number[];
   musicVolume?: number;
+  music?: string;
 }) => (
   <>
-    <Audio src={staticFile('music.wav')} volume={musicVolume} />
+    <Audio src={staticFile(music)} volume={musicVolume} />
     {whooshBefore.map((f) => (
       <Sequence key={`w${f}`} from={Math.max(0, f - 10)} durationInFrames={13}>
         <Audio src={staticFile('whoosh.wav')} volume={0.55} />

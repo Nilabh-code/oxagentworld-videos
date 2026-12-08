@@ -14,6 +14,7 @@ import {C02StatsSwiss} from './samples/C02-StatsSwiss';
 import {C03StatsSwissComic} from './samples/C03-StatsSwissComic';
 import {V01Intro} from './samples/V01-Intro';
 import {V02Stats} from './samples/V02-Stats';
+import {V02StatsA, V02StatsB, V02StatsC, V02StatsD, V02StatsE} from './samples/V02-Stats';
 import {V03DailyLoop} from './samples/V03-DailyLoop';
 import {V04Roadmap} from './samples/V04-Roadmap';
 import {V05Outro} from './samples/V05-Outro';
@@ -39,6 +40,11 @@ export const RemotionRoot = () => (
     <Composition id="C03-StatsSwissComic" component={C03StatsSwissComic} durationInFrames={D} fps={30} width={W} height={H} />
     <Composition id="V01-Intro" component={V01Intro} durationInFrames={D} fps={30} width={W} height={H} />
     <Composition id="V02-Stats" component={V02Stats} durationInFrames={D} fps={30} width={W} height={H} />
+    <Composition id="V02A-Stats" component={V02StatsA} durationInFrames={D} fps={30} width={W} height={H} />
+    <Composition id="V02B-Stats" component={V02StatsB} durationInFrames={D} fps={30} width={W} height={H} />
+    <Composition id="V02C-Stats" component={V02StatsC} durationInFrames={D} fps={30} width={W} height={H} />
+    <Composition id="V02D-Stats" component={V02StatsD} durationInFrames={D} fps={30} width={W} height={H} />
+    <Composition id="V02E-Stats" component={V02StatsE} durationInFrames={D} fps={30} width={W} height={H} />
     <Composition id="V03-DailyLoop" component={V03DailyLoop} durationInFrames={D} fps={30} width={W} height={H} />
     <Composition id="V04-Roadmap" component={V04Roadmap} durationInFrames={D} fps={30} width={W} height={H} />
     <Composition id="V05-Outro" component={V05Outro} durationInFrames={D} fps={30} width={W} height={H} />
