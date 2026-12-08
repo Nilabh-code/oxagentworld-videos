@@ -12,6 +12,11 @@ import {S10Glitch} from './samples/S10-Glitch';
 import {C01StatsComic} from './samples/C01-StatsComic';
 import {C02StatsSwiss} from './samples/C02-StatsSwiss';
 import {C03StatsSwissComic} from './samples/C03-StatsSwissComic';
+import {V01Intro} from './samples/V01-Intro';
+import {V02Stats} from './samples/V02-Stats';
+import {V03DailyLoop} from './samples/V03-DailyLoop';
+import {V04Roadmap} from './samples/V04-Roadmap';
+import {V05Outro} from './samples/V05-Outro';
 
 const D = 300; // 10s @ 30fps
 const W = 1080;
@@ -32,5 +37,10 @@ export const RemotionRoot = () => (
     <Composition id="C01-StatsComic" component={C01StatsComic} durationInFrames={D} fps={30} width={W} height={H} />
     <Composition id="C02-StatsSwiss" component={C02StatsSwiss} durationInFrames={D} fps={30} width={W} height={H} />
     <Composition id="C03-StatsSwissComic" component={C03StatsSwissComic} durationInFrames={D} fps={30} width={W} height={H} />
+    <Composition id="V01-Intro" component={V01Intro} durationInFrames={D} fps={30} width={W} height={H} />
+    <Composition id="V02-Stats" component={V02Stats} durationInFrames={D} fps={30} width={W} height={H} />
+    <Composition id="V03-DailyLoop" component={V03DailyLoop} durationInFrames={D} fps={30} width={W} height={H} />
+    <Composition id="V04-Roadmap" component={V04Roadmap} durationInFrames={D} fps={30} width={W} height={H} />
+    <Composition id="V05-Outro" component={V05Outro} durationInFrames={D} fps={30} width={W} height={H} />
   </>
 );
