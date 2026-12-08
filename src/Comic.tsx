@@ -3,9 +3,11 @@ import {AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurre
 import type {CSSProperties, ReactNode} from 'react';
 import {F, clamp} from './Brand';
 
-export const HalftoneBg = ({color = '#f6f1e4', dot = 'rgba(0,0,0,0.13)', dotPx = 3, gap = 28}: {color?: string; dot?: string; dotPx?: number; gap?: number}) => (
-  <AbsoluteFill style={{background: color, backgroundImage: `radial-gradient(circle, ${dot} ${dotPx}px, transparent ${dotPx + 0.5}px)`, backgroundSize: `${gap}px ${gap}px`}} />
-);
+export const HalftoneBg = ({color = '#f6f1e4', dot = 'rgba(0,0,0,0.13)', dotPx = 3, gap = 28, drift = false}: {color?: string; dot?: string; dotPx?: number; gap?: number; drift?: boolean}) => {
+  const frame = useCurrentFrame();
+  const s = drift ? (frame * 0.6) % gap : 0;
+  return <AbsoluteFill style={{background: color, backgroundImage: `radial-gradient(circle, ${dot} ${dotPx}px, transparent ${dotPx + 0.5}px)`, backgroundSize: `${gap}px ${gap}px`, backgroundPosition: `${s}px ${s}px`}} />;
+};
 
 export type StickerState = {visible: boolean; local: number; scale: number; rotMul: number};
 
