@@ -31,7 +31,7 @@ const V02Base = (music: string) => () => {
   );
 };
 
-export const V02Stats = V02Base('music.wav');
+export const V02Stats = V02Base('music-c.mp3');
 export const V02StatsA = V02Base('music-a.mp3');
 export const V02StatsB = V02Base('music-b.mp3');
 export const V02StatsC = V02Base('music-c.mp3');

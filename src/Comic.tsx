@@ -50,7 +50,7 @@ export const ComicBar = ({local, color, window = [14, 62]}: {local: number; colo
   );
 };
 
-export const ComicSound = ({pops = [], ticks = [], ding, thud, whooshBefore = [], musicVolume = 0.5, music = 'music.wav'}: {
+export const ComicSound = ({pops = [], ticks = [], ding, thud, whooshBefore = [], musicVolume = 0.5, music = 'music-c.mp3'}: {
   pops?: number[];
   ticks?: number[];
   ding?: number;
