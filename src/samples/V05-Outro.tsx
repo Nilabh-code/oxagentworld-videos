@@ -15,8 +15,8 @@ export const V05Outro = () => {
       <ComicSticker bg="#ffd93b" fg="#141414" x="12%" y="12%" rot={-3} st={plan} style={{fontSize: 58, fontWeight: 800}}>THAT'S THE PLAN</ComicSticker>
       <ComicSticker bg="#7de3f4" fg="#141414" x="16%" y="26%" rot={2} st={code} style={{fontSize: 48, fontWeight: 800}}>CODE EVERY DAY</ComicSticker>
       <ComicSticker bg="#ff7a18" fg="#ffffff" x="12%" y="40%" rot={-2.5} st={rend} style={{fontSize: 48, fontWeight: 800}}>RENDER EVERY DAY</ComicSticker>
-      <ComicSticker bg="#4ade80" fg="#141414" x="18%" y="54%" rot={3} st={post} style={{fontSize: 48, fontWeight: 800}}>POST EVERY DAY</ComicSticker>
-      <ComicSticker bg="#141414" fg="#ffffff" x="10%" y="68%" rot={-2} st={big} style={{fontSize: 56, fontWeight: 800}}>FOLLOW THE BUILD</ComicSticker>
+      <ComicSticker bg="#4ade80" fg="#141414" x="12%" y="54%" rot={3} st={post} style={{fontSize: 48, fontWeight: 800}}>POST + LARP EVERY DAY</ComicSticker>
+      <ComicSticker bg="#141414" fg="#ffffff" x="10%" y="68%" rot={-2} st={big} style={{fontSize: 56, fontWeight: 800}}>WITNESS THE LARP.</ComicSticker>
       <ComicSticker bg="#fdf8ec" fg="#141414" x="12%" y="82%" rot={2} st={handles} style={{padding: '30px 46px'}}>
         {['X · @OxAgentworld', 'YT · @OxAgentworld', 'GH · Nilabh-code'].map((h) => (
           <div key={h} style={{fontFamily: "'JetBrains Mono', monospace", fontSize: 30, lineHeight: 1.7, fontWeight: 600}}>{h}</div>

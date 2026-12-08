@@ -17,20 +17,20 @@ export const V03DailyLoop = () => {
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <HalftoneBg />
-      <ComicSticker bg="#ffd93b" fg="#141414" x="10%" y="13%" rot={-3} st={loop} style={{fontSize: 62, fontWeight: 800}}>THE DAILY LOOP</ComicSticker>
+      <ComicSticker bg="#ffd93b" fg="#141414" x="10%" y="13%" rot={-3} st={loop} style={{fontSize: 62, fontWeight: 800}}>THE DAILY LARP</ComicSticker>
       <ComicSticker bg="#7de3f4" fg="#141414" x="14%" y="28%" rot={2} st={render}>
         <div style={{fontSize: 48, fontWeight: 800}}>RENDER 3 CLIPS</div>
-        <Sub>code → frames → mp4</Sub>
+        <Sub>code → frames → mp4 · let's go</Sub>
       </ComicSticker>
       <ComicSticker bg="#ff7a18" fg="#ffffff" x="30%" y="42%" rot={-2.5} st={pub}>
-        <div style={{fontSize: 48, fontWeight: 800}}>PUBLISH 3 / DAY</div>
+        <div style={{fontSize: 48, fontWeight: 800}}>POST 3 / DAY</div>
         <Sub>youtube · x · everywhere</Sub>
       </ComicSticker>
       <ComicSticker bg="#fbbf24" fg="#141414" x="12%" y="56%" rot={3} st={larp}>
         <div style={{fontSize: 48, fontWeight: 800}}>LARP ON X</div>
-        <Sub>2-3 tweets a day</Sub>
+        <Sub>2-3 tweets a day · no cap</Sub>
       </ComicSticker>
-      <ComicSticker bg="#141414" fg="#ffffff" x="32%" y="70%" rot={-2} st={ship} style={{fontSize: 56, fontWeight: 800}}>SHIP IT.</ComicSticker>
+      <ComicSticker bg="#141414" fg="#ffffff" x="32%" y="70%" rot={-2} st={ship} style={{fontSize: 56, fontWeight: 800}}>SHIP IT. FR.</ComicSticker>
       <ComicSticker bg="#fdf8ec" fg="#141414" x="16%" y="84%" rot={2} st={follow} style={{fontSize: 44, fontWeight: 800}}>@OXAGENTWORLD</ComicSticker>
       <ComicSound pops={[10, 55, 100, 145, 190, 235]} whooshBefore={[10, 55, 100, 145, 190]} ding={235} />
     </AbsoluteFill>

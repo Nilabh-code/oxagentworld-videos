@@ -23,8 +23,8 @@ const V02Base = (music: string) => () => {
           <ComicBar local={sts[i].local} color={p.fg} />
         </ComicSticker>
       ))}
-      <ComicSticker bg="#141414" fg="#ffffff" x="16%" y="85%" rot={3} st={end} style={{fontSize: 52, fontWeight: 800, letterSpacing: 2}}>
-        @OXAGENTWORLD
+      <ComicSticker bg="#141414" fg="#ffffff" x="16%" y="85%" rot={3} st={end} style={{fontSize: 44, fontWeight: 800, letterSpacing: 2}}>
+        @OXAGENTWORLD. +AURA.
       </ComicSticker>
       <ComicSound music={music} pops={[12, 82, 152, 222]} ticks={[26, 96, 166]} whooshBefore={[12, 82, 152]} ding={222} thud={222} />
     </AbsoluteFill>
