@@ -9,6 +9,9 @@ import {S07Stats} from './samples/S07-Stats';
 import {S08Comic} from './samples/S08-Comic';
 import {S09Cinema} from './samples/S09-Cinema';
 import {S10Glitch} from './samples/S10-Glitch';
+import {C01StatsComic} from './samples/C01-StatsComic';
+import {C02StatsSwiss} from './samples/C02-StatsSwiss';
+import {C03StatsSwissComic} from './samples/C03-StatsSwissComic';
 
 const D = 300; // 10s @ 30fps
 const W = 1080;
@@ -26,5 +29,8 @@ export const RemotionRoot = () => (
     <Composition id="S08-Comic" component={S08Comic} durationInFrames={D} fps={30} width={W} height={H} />
     <Composition id="S09-Cinema" component={S09Cinema} durationInFrames={D} fps={30} width={W} height={H} />
     <Composition id="S10-Glitch" component={S10Glitch} durationInFrames={D} fps={30} width={W} height={H} />
+    <Composition id="C01-StatsComic" component={C01StatsComic} durationInFrames={D} fps={30} width={W} height={H} />
+    <Composition id="C02-StatsSwiss" component={C02StatsSwiss} durationInFrames={D} fps={30} width={W} height={H} />
+    <Composition id="C03-StatsSwissComic" component={C03StatsSwissComic} durationInFrames={D} fps={30} width={W} height={H} />
   </>
 );
