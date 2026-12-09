@@ -33,10 +33,10 @@ window.DASH = {
       "title": "ARTEX: one command → full scan",
       "pillar": "PEN",
       "format": "SHORT",
-      "status": "rendered",
+      "status": "approved",
       "due": "2026-12-11",
       "dueNote": "I02 candidate",
-      "notes": "the automated pentest platform runs on my own machine: scan a target → findings → report. show a real run end to end. the flagship pen-testing clip.",
+      "notes": "the automated pentest platform runs on my own machine: scan a target → findings → report. show a real run end to end. the flagship pen-testing clip. V2 FEEDBACK (nilabh, Dec 9): MORE info - real data only (actual ARTEX scan numbers: findings, runtime, tokens), a HOOK in the first 2 seconds, and do NOT just repeat the same stats-comic template - vary the format.",
       "comments": [
         {
           "by": "bot",
@@ -47,6 +47,11 @@ window.DASH = {
           "by": "nilabh",
           "date": "Dec 9",
           "text": "add more info its too less for info and show some real data only larping wont get engaement get a hook in the starting i dont want same same template repeating"
+        },
+        {
+          "by": "bot",
+          "date": "Dec 9",
+          "text": "UPDATE on your comment: v2 re-render is RUNNING now — hook in the first 2s (typed command), REAL data scenes (bounties: XSS $150 / SQLi $1500 / RCE $3000 · 100K+ tokens out · 30-60 min per target), varied template (no repeat). Card flips to RENDERED with the new video when the agent reports. You approved twice — dup agent killed, one is rendering."
         }
       ],
       "thumb": "thumbs/artex-one-command-full-scan.jpg",

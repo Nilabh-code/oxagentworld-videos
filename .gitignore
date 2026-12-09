@@ -8,3 +8,5 @@ queue/
 dashboard/.venv/
 dashboard/logs/
 dashboard/tasks.json
+
+__pycache__/
