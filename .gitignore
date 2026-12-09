@@ -3,3 +3,4 @@ out/
 .remotion/
 *.log
 .DS_Storestaging/*.mp4
+queue/
