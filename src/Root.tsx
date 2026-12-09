@@ -20,7 +20,7 @@ import {V04Roadmap} from './samples/V04-Roadmap';
 import {V05Outro} from './samples/V05-Outro';
 import {I01Qwen4} from './samples/I01-Qwen4';
 import {I02Agrobot} from './samples/I02-Agrobot';
-import {ArtexOneCommandFullScan} from './samples/Artex-One-Command-Full-Scan';
+import {ArtexOneCommandFullScan} from './samples/artex-one-command-full-scan';
 
 const D = 300; // 10s @ 30fps
 const W = 1080;
