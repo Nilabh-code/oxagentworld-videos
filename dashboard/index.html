@@ -60,6 +60,7 @@
     border-radius:6px; padding:1px 7px; margin-bottom:6px}
   .due.soon{background:#fecaca} .due.today{background:var(--yellow)}
   .thumb{width:100%; border:3px solid var(--ink); border-radius:8px; display:block; margin-bottom:6px}
+  .vid{width:100%; border:3px solid var(--ink); border-radius:8px; display:block; margin-bottom:6px; background:#141414}
   .comment{background:#fff; border:2.5px dashed var(--ink); border-radius:8px; padding:5px 8px;
     font-size:11px; margin-top:5px}
   .comment b{font-size:10px}
@@ -172,7 +173,8 @@ function restoreInputs(o){
 
 /* ---------- card ---------- */
 function cardHTML(it){
-  const t = it.thumb ? `<img class="thumb" src="${esc(it.thumb)}" alt="">` : "";
+  const t = it.video ? `<video class="vid" src="${esc(it.video)}" poster="${esc(it.thumb || "")}" controls playsinline preload="metadata"></video>`
+    : (it.thumb ? `<img class="thumb" src="${esc(it.thumb)}" alt="">` : "");
   const dl = daysLeft(it.due);
   let due = "";
   if (it.due){

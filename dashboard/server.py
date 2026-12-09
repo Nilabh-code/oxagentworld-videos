@@ -39,6 +39,8 @@ HERMES = shutil.which("hermes") or str(Path.home() / ".local" / "bin" / "hermes"
 app = FastAPI(title="OxAgentworld pipeline board")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 app.mount("/thumbs", StaticFiles(directory=str(HERE / "thumbs")), name="thumbs")
+app.mount("/queue", StaticFiles(directory=str(REPO / "queue")), name="queue")
+app.mount("/out", StaticFiles(directory=str(REPO / "out")), name="out")
 
 
 # ---------------- state ----------------
@@ -84,6 +86,18 @@ def find_idea(b, iid):
 def today_label():
     d = date.today()
     return f"{d:%b} {d.day}"
+
+
+def video_url(it):
+    """Resolve an idea's rendered mp4 for in-card playback: queue/ first (upload-ready), then out/."""
+    f = it.get("file")
+    if not f:
+        return None
+    if (REPO / "queue" / f).exists():
+        return "queue/" + f
+    if (REPO / "out" / f).exists():
+        return "out/" + f
+    return None
 
 
 # ---------------- agent task spawning ----------------
@@ -189,7 +203,10 @@ def root():
 @app.get("/api/board")
 def api_board():
     refresh_tasks()
-    return JSONResponse(load_board())
+    b = load_board()
+    for it in b["ideas"]:
+        it["video"] = video_url(it)
+    return JSONResponse(b)
 
 
 @app.get("/api/tasks")
