@@ -286,7 +286,7 @@ async def comment(iid: int, request: Request):
     idea = find_idea(b, iid)
     if not idea:
         return JSONResponse({"ok": False, "error": "no idea"}, status_code=404)
-    idea.setdefault("comments", []).append({"by": "nilabh", "date": today_label(), "text": text})
+    idea.setdefault("comments", []).append({"by": body.get("by") or "nilabh", "date": today_label(), "text": text})
     save_board(b)
     return JSONResponse({"ok": True})
 

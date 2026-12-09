@@ -42,6 +42,11 @@ window.DASH = {
           "by": "bot",
           "date": "Dec 9",
           "text": "rendered → artex-one-command-full-scan.mp4 · thumb on card · your move: push or re-render"
+        },
+        {
+          "by": "nilabh",
+          "date": "Dec 9",
+          "text": "add more info its too less for info and show some real data only larping wont get engaement get a hook in the starting i dont want same same template repeating"
         }
       ],
       "thumb": "thumbs/artex-one-command-full-scan.jpg",
@@ -55,13 +60,7 @@ window.DASH = {
       "status": "idea",
       "due": "2026-12-12",
       "notes": "why your 2012 password is dead. passkeys = public-key crypto, phishing-proof. 3 stickers, zero jargon.",
-      "comments": [
-        {
-          "by": "nilabh",
-          "date": "Dec 9",
-          "text": "backend test comment"
-        }
-      ]
+      "comments": []
     },
     {
       "id": 3,
@@ -168,7 +167,7 @@ window.DASH = {
       "title": "the daily numbers. small but real. no cap.",
       "pillar": "META",
       "format": "SHORT",
-      "status": "rendered",
+      "status": "dropped",
       "file": "v02-c-okay.mp4",
       "thumb": "thumbs/v02.jpg",
       "notes": "cadence clip — the daily numbers behind the channel. frames shown to Nilabh Dec 9, no objection.",
@@ -185,7 +184,7 @@ window.DASH = {
       "title": "the daily loop — yes, we larp on X",
       "pillar": "META",
       "format": "SHORT",
-      "status": "rendered",
+      "status": "dropped",
       "file": "v03-daily-loop.mp4",
       "thumb": "thumbs/v03.jpg",
       "notes": "workflow clip — render → post → larp → ship, in 10 seconds.",
@@ -219,7 +218,7 @@ window.DASH = {
       "title": "that's the plan. witness the larp.",
       "pillar": "META",
       "format": "SHORT",
-      "status": "rendered",
+      "status": "dropped",
       "file": "v05-outro.mp4",
       "thumb": "thumbs/v05.jpg",
       "notes": "outro clip — follow the arc.",
