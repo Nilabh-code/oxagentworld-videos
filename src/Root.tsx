@@ -20,6 +20,7 @@ import {V04Roadmap} from './samples/V04-Roadmap';
 import {V05Outro} from './samples/V05-Outro';
 import {I01Qwen4} from './samples/I01-Qwen4';
 import {I02Agrobot} from './samples/I02-Agrobot';
+import {ArtexOneCommandFullScan} from './samples/Artex-One-Command-Full-Scan';
 
 const D = 300; // 10s @ 30fps
 const W = 1080;
@@ -52,5 +53,6 @@ export const RemotionRoot = () => (
     <Composition id="V05-Outro" component={V05Outro} durationInFrames={D} fps={30} width={W} height={H} />
     <Composition id="I01-Qwen4" component={I01Qwen4} durationInFrames={D} fps={30} width={W} height={H} />
     <Composition id="I02-Agrobot" component={I02Agrobot} durationInFrames={D} fps={30} width={W} height={H} />
+    <Composition id="Artex-One-Command-Full-Scan" component={ArtexOneCommandFullScan} durationInFrames={D} fps={30} width={W} height={H} />
   </>
 );

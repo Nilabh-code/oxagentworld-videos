@@ -33,11 +33,19 @@ window.DASH = {
       "title": "ARTEX: one command → full scan",
       "pillar": "PEN",
       "format": "SHORT",
-      "status": "approved",
+      "status": "rendered",
       "due": "2026-12-11",
       "dueNote": "I02 candidate",
       "notes": "the automated pentest platform runs on my own machine: scan a target → findings → report. show a real run end to end. the flagship pen-testing clip.",
-      "comments": []
+      "comments": [
+        {
+          "by": "bot",
+          "date": "Dec 9",
+          "text": "rendered → artex-one-command-full-scan.mp4 · thumb on card · your move: push or re-render"
+        }
+      ],
+      "thumb": "thumbs/artex-one-command-full-scan.jpg",
+      "file": "artex-one-command-full-scan.mp4"
     },
     {
       "id": 2,
@@ -164,7 +172,13 @@ window.DASH = {
       "file": "v02-c-okay.mp4",
       "thumb": "thumbs/v02.jpg",
       "notes": "cadence clip — the daily numbers behind the channel. frames shown to Nilabh Dec 9, no objection.",
-      "comments": []
+      "comments": [
+        {
+          "by": "nilabh",
+          "date": "Dec 9",
+          "text": "delete it"
+        }
+      ]
     },
     {
       "id": 14,
@@ -175,7 +189,13 @@ window.DASH = {
       "file": "v03-daily-loop.mp4",
       "thumb": "thumbs/v03.jpg",
       "notes": "workflow clip — render → post → larp → ship, in 10 seconds.",
-      "comments": []
+      "comments": [
+        {
+          "by": "nilabh",
+          "date": "Dec 9",
+          "text": "delete it"
+        }
+      ]
     },
     {
       "id": 15,
@@ -203,7 +223,13 @@ window.DASH = {
       "file": "v05-outro.mp4",
       "thumb": "thumbs/v05.jpg",
       "notes": "outro clip — follow the arc.",
-      "comments": []
+      "comments": [
+        {
+          "by": "nilabh",
+          "date": "Dec 9",
+          "text": "delete it"
+        }
+      ]
     },
     {
       "id": 17,
