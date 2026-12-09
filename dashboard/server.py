@@ -109,7 +109,7 @@ Do this, autonomously, no questions:
 2. Voice: genz slang (larp / no cap / fr / +aura). Content pillars ONLY: cyber security, AI models, automated pen testing. NO personal info, NO agrobot/robotics.
 3. Register it in src/Root.tsx as <Composition id="{comp}" .../>.
 4. Render: npx remotion render {comp} out/{file} --log=error
-5. Extract 2 representative frames (ffmpeg -ss <t> -i out/{file} -frames:v 1 -vf scale=540:-2) into dashboard/thumbs/ as {thumbname} (overwrite ok).
+5. Extract 2 representative frames (ffmpeg -ss <t> -i out/{file} -frames:v 1 -vf scale=540:-2) into dashboard/thumbs/ as {thumbname} (overwrite ok). Also `cp out/{file} queue/` — queue/ is the upload-ready folder the YT picker shows.
 6. Report back through the API:
    curl -s -X POST http://127.0.0.1:{port}/api/ideas/{id}/rendered -H 'Content-Type: application/json' -d '{{"thumb": "thumbs/{thumbname}", "file": "{file}"}}'
 7. git add -A && git commit -m "pipeline: render #{id} — {title}" && git push origin main (if rejected: git pull --rebase && push). Verify the push landed.
