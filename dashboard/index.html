@@ -3,148 +3,288 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OxAgentworld — content pipeline</title>
+<title>🐴 OxAgentworld — content pipeline</title>
 <script src="data.js"></script>
 <style>
   :root{
-    --ink:#141414; --cream:#f6f1e4; --paper:#fdf8ec; --orange:#F0561D;
-    --cyan:#7de3f4; --yellow:#ffd93b; --green:#4ade80; --red:#f87171;
+    --ink:#141414; --cream:#f6f1e4; --paper:#fdf8ec;
+    --orange:#F0561D; --cyan:#7de3f4; --yellow:#ffd93b; --green:#4ade80; --red:#f87171;
   }
-  *{box-sizing:border-box}
+  *{box-sizing:border-box; margin:0; padding:0}
   body{
-    margin:0; padding:28px 24px 40px; color:var(--ink);
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    background-color:var(--cream);
-    background-image:radial-gradient(circle, rgba(0,0,0,.12) 3px, transparent 3.5px);
-    background-size:28px 28px;
+    background:var(--cream);
+    background-image:radial-gradient(circle, rgba(0,0,0,0.10) 2.4px, transparent 2.9px);
+    background-size:26px 26px;
+    font-family:'Trebuchet MS','Comic Sans MS',system-ui,sans-serif;
+    color:var(--ink); padding:22px 16px 48px;
   }
-  header{max-width:1240px; margin:0 auto 26px}
   .title-card{
-    display:inline-block; background:var(--yellow); border:4px solid var(--ink);
-    border-radius:14px; box-shadow:8px 8px 0 var(--ink); padding:14px 22px;
-    transform:rotate(-1.2deg);
+    background:var(--yellow); border:5px solid var(--ink); border-radius:14px;
+    box-shadow:8px 8px 0 var(--ink); padding:16px 22px; max-width:1320px; margin:0 auto 10px;
+    display:flex; flex-wrap:wrap; align-items:center; gap:14px;
   }
-  .title-card h1{margin:0; font-size:34px; font-weight:900; letter-spacing:1px; line-height:1.05}
-  .title-card .sub{font-family:ui-monospace,"JetBrains Mono",monospace; font-size:13px; letter-spacing:3px; font-weight:700; margin-top:4px}
-  .stepper{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-family:ui-monospace,monospace; font-size:12px}
-  .stepper .step{background:#fff; border:2px solid var(--ink); border-radius:999px; padding:4px 12px; box-shadow:3px 3px 0 var(--ink); font-weight:700}
-  .stepper .arr{font-weight:900; opacity:.55}
-  .howto{margin-top:14px; font-family:ui-monospace,monospace; font-size:13px; opacity:.9; line-height:2}
-  .howto b{background:var(--paper); border:2px solid var(--ink); border-radius:6px; padding:1px 7px; box-shadow:2px 2px 0 var(--ink); white-space:nowrap}
-  .updated{margin-top:8px; font-family:ui-monospace,monospace; font-size:12px; opacity:.6}
-  .board{max-width:1240px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(272px,1fr)); gap:22px; align-items:start}
-  .col-head{
-    display:inline-block; background:var(--ink); color:var(--cream); border:3px solid var(--ink);
-    border-radius:10px; box-shadow:4px 4px 0 rgba(20,20,20,.35); padding:6px 14px; margin-bottom:16px;
-    font-weight:800; font-size:14px; letter-spacing:1px; transform:rotate(-.8deg);
-  }
-  .col-head .n{background:var(--orange); color:#fff; border-radius:999px; padding:0 8px; margin-left:6px; font-size:12px}
-  .col-head .s{display:block; font-family:ui-monospace,monospace; font-weight:400; font-size:10px; letter-spacing:1px; opacity:.75; margin-top:2px}
-  .card{
-    background:#fff; border:3px solid var(--ink); border-radius:12px;
-    box-shadow:6px 6px 0 var(--ink); padding:14px; margin-bottom:18px; position:relative;
-  }
-  .card:nth-of-type(even){transform:rotate(.35deg)}
-  .card:nth-of-type(odd){transform:rotate(-.3deg)}
-  .card.dropped{opacity:.55}
-  .badges{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px}
-  .badge{display:inline-block; border:2px solid var(--ink); border-radius:999px; padding:2px 10px; font-family:ui-monospace,monospace; font-size:10px; font-weight:800; letter-spacing:1px}
-  .fmt{background:var(--paper); border:2px solid var(--ink); border-radius:999px; padding:2px 10px; font-family:ui-monospace,monospace; font-size:10px; font-weight:700; letter-spacing:1px}
-  .card h3{margin:2px 0 6px; font-size:16.5px; font-weight:900; line-height:1.25}
-  .notes{font-size:12.5px; line-height:1.45; opacity:.82; margin:0 0 8px}
-  .due{display:inline-block; font-family:ui-monospace,monospace; font-size:11px; font-weight:700; background:var(--paper); border:2px solid var(--ink); border-radius:6px; padding:2px 8px; box-shadow:2px 2px 0 var(--ink)}
-  .due.urgent{background:var(--red); color:#fff}
-  .comments{margin-top:10px; display:flex; flex-direction:column; gap:6px}
-  .c{background:var(--paper); border:2px solid var(--ink); border-radius:8px; padding:6px 10px; font-size:12px; box-shadow:3px 3px 0 var(--ink); line-height:1.4}
-  .c b{font-family:ui-monospace,monospace; font-size:10px; letter-spacing:1px}
-  .c .d{opacity:.6; font-family:ui-monospace,monospace; font-size:10px; margin-left:6px}
-  .hint{margin-top:10px; font-family:ui-monospace,monospace; font-size:10.5px; opacity:.6; letter-spacing:.5px; line-height:1.5}
-  .thumb{width:100%; border:3px solid var(--ink); border-radius:10px; box-shadow:4px 4px 0 var(--ink); display:block; margin-bottom:10px}
-  .link{color:var(--orange); font-weight:800; text-decoration:none; font-size:13px}
-  .link:hover{text-decoration:underline}
-  .views{font-family:ui-monospace,monospace; font-size:11px; opacity:.7; margin-top:6px}
-  footer{max-width:1240px; margin:30px auto 0; font-family:ui-monospace,monospace; font-size:11.5px; opacity:.6; line-height:1.7}
-  @media (max-width:760px){ body{padding:18px 12px 30px} .title-card h1{font-size:26px} }
+  .title-card h1{font-size:26px; letter-spacing:.5px}
+  .title-card .sub{font-size:13px; font-weight:700; background:var(--paper); border:3px solid var(--ink);
+    border-radius:8px; padding:4px 10px}
+  .loop{max-width:1320px; margin:0 auto 20px; display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+  .loop .step{background:var(--paper); border:3px solid var(--ink); border-radius:8px; font-size:11px;
+    font-weight:800; padding:3px 8px; box-shadow:2px 2px 0 var(--ink)}
+  .loop .arrow{font-weight:900; font-size:12px}
+  .mode-chip{font-size:11px; font-weight:800; border-radius:8px; padding:3px 9px; border:3px solid var(--ink)}
+  .mode-live{background:var(--green)} .mode-ro{background:var(--red)}
+
+  .board{max-width:1320px; margin:0 auto; display:grid; gap:16px;
+    grid-template-columns:repeat(auto-fit,minmax(235px,1fr)); align-items:start}
+  .col{border:4px solid var(--ink); border-radius:16px; box-shadow:6px 6px 0 var(--ink); overflow:hidden}
+  .col-head{padding:10px 14px; font-size:15px; font-weight:900; letter-spacing:.8px;
+    border-bottom:4px solid var(--ink); display:flex; justify-content:space-between; align-items:center}
+  .col-head .count{background:var(--paper); border:3px solid var(--ink); border-radius:8px;
+    font-size:12px; padding:1px 8px}
+  .col-body{padding:12px; display:flex; flex-direction:column; gap:12px; background:rgba(253,248,236,.55)}
+  .col-ideas  .col-head{background:var(--cyan)}
+  .col-approved .col-head{background:var(--yellow)}
+  .col-rendered .col-head{background:var(--green)}
+  .col-pushed .col-head{background:var(--orange); color:var(--paper)}
+  .col-dropped .col-head{background:#c9c2b2}
+
+  .card{background:var(--paper); border:4px solid var(--ink); border-radius:12px;
+    box-shadow:4px 4px 0 var(--ink); padding:10px 12px; font-size:12.5px; line-height:1.45}
+  .card .top{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px}
+  .badge{font-size:9.5px; font-weight:900; letter-spacing:.5px; border:2.5px solid var(--ink);
+    border-radius:6px; padding:1.5px 6px}
+  .b-cyber{background:var(--cyan)} .b-ai{background:var(--yellow)} .b-pen{background:var(--green)}
+  .b-meta{background:#ff7a18; color:var(--paper)} .b-short{background:var(--paper)} .b-long{background:var(--ink); color:var(--paper)}
+  .card h3{font-size:13.5px; margin-bottom:5px}
+  .card .notes{font-size:11.5px; color:#3a362e; margin-bottom:6px}
+  .due{display:inline-block; font-size:10.5px; font-weight:800; background:#fff; border:2.5px solid var(--ink);
+    border-radius:6px; padding:1px 7px; margin-bottom:6px}
+  .due.soon{background:#fecaca} .due.today{background:var(--yellow)}
+  .thumb{width:100%; border:3px solid var(--ink); border-radius:8px; display:block; margin-bottom:6px}
+  .comment{background:#fff; border:2.5px dashed var(--ink); border-radius:8px; padding:5px 8px;
+    font-size:11px; margin-top:5px}
+  .comment b{font-size:10px}
+  .yt{display:inline-block; margin-top:6px; font-size:11px; font-weight:800; color:var(--ink);
+    background:var(--yellow); border:2.5px solid var(--ink); border-radius:7px; padding:2px 8px;
+    text-decoration:none; box-shadow:2px 2px 0 var(--ink)}
+
+  /* interactive bits */
+  .btn{font-family:inherit; font-size:11px; font-weight:900; border:3px solid var(--ink); border-radius:8px;
+    padding:4px 10px; cursor:pointer; box-shadow:2.5px 2.5px 0 var(--ink); letter-spacing:.5px}
+  .btn:active{transform:translate(2px,2px); box-shadow:none}
+  .btn-approve{background:var(--green)} .btn-push{background:var(--orange); color:var(--paper)}
+  .btn-drop{background:#e5decd} .btn-say{background:var(--cyan); padding:4px 8px}
+  .btn-add{background:var(--yellow)}
+  .cbox{display:flex; gap:5px; margin-top:7px}
+  .cbox input{flex:1; min-width:0; font-family:inherit; font-size:11px; border:2.5px solid var(--ink);
+    border-radius:7px; padding:4px 7px; background:#fff}
+  .form-card{background:#fff; border:4px solid var(--ink); border-radius:12px; box-shadow:4px 4px 0 var(--ink); padding:10px 12px}
+  .form-card h3{font-size:12.5px; margin-bottom:7px}
+  .form-card label{font-size:10px; font-weight:800; display:block; margin:6px 0 2px}
+  .form-card input,.form-card select,.form-card textarea{width:100%; font-family:inherit; font-size:11.5px;
+    border:2.5px solid var(--ink); border-radius:7px; padding:4px 7px; background:var(--paper)}
+  .form-card textarea{resize:vertical; min-height:44px}
+  .badge-task{margin-top:7px; font-size:10.5px; font-weight:900; background:var(--yellow);
+    border:2.5px solid var(--ink); border-radius:7px; padding:3px 8px; display:inline-block;
+    animation:pulse 1.2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+  details.log{margin-top:6px; font-size:10px}
+  details.log summary{cursor:pointer; font-weight:800}
+  details.log pre{white-space:pre-wrap; font-size:9.5px; background:#fff; border:2px solid var(--ink);
+    border-radius:6px; padding:5px; max-height:130px; overflow:auto; margin-top:4px}
+  .btnrow{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
+  .foot{max-width:1320px; margin:26px auto 0; text-align:center; font-size:12px; font-weight:700}
+  .foot span{background:var(--paper); border:3px solid var(--ink); border-radius:9px; padding:5px 12px;
+    box-shadow:3px 3px 0 var(--ink); display:inline-block}
 </style>
 </head>
 <body>
-<header>
-  <div class="title-card">
-    <h1>OXAGENTWORLD</h1>
-    <div class="sub">CONTENT PIPELINE · NO CAP.</div>
-  </div>
-  <div class="stepper" id="stepper"></div>
-  <div class="howto">
-    you say: <b>go #1</b> = approve · <b>#3: make it about X</b> = comment · <b>push #13</b> or <b>push the rendered ones</b> = pick + push.
-    the bot does the rest and updates this board.
-  </div>
-  <div class="updated" id="updated"></div>
-</header>
-<main class="board" id="board"></main>
-<footer id="footer"></footer>
+
+<div class="title-card">
+  <h1>🐴 OxAgentworld — content pipeline</h1>
+  <span class="sub" id="updated"></span>
+  <span class="mode-chip" id="mode-chip">…</span>
+</div>
+
+<div class="loop" id="loop"></div>
+<div class="board" id="board"></div>
+
+<div class="foot"><span>click <b>APPROVE</b> → the bot renders it · comment → sticks on the card · <b>PUSH</b> → bot publishes to YT + X · board updates itself</span></div>
+
 <script>
-(function(){
-  const D = window.DASH;
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const now = new Date();
-  function daysLeft(iso){
-    if(!iso) return null;
-    const d = new Date(iso + "T23:59:59");
-    return Math.ceil((d - now) / 86400000);
+const PILLAR_LBL = {CYBER:"CYBER SEC", AI:"AI MODELS", PEN:"AUTO PEN TESTS", META:"CHANNEL META"};
+const PILLAR_CLS = {CYBER:"b-cyber", AI:"b-ai", PEN:"b-pen", META:"b-meta"};
+const COLS = [
+  {key:"IDEAS",     cls:"col-ideas",    },
+  {key:"APPROVED",  cls:"col-approved", },
+  {key:"RENDERED",  cls:"col-rendered", },
+  {key:"PUSHED",    cls:"col-pushed",   },
+  {key:"DROPPED",   cls:"col-dropped",  }
+];
+
+let API_OK = false;
+let BOARD = null;
+let TASKS = [];
+let lastHash = "";
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+function esc(s){ return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+async function act(path, method, body){
+  try{
+    const r = await fetch("api/" + path, {method: method || "POST",
+      headers: {"Content-Type":"application/json"},
+      body: body ? JSON.stringify(body) : undefined});
+    const j = await r.json();
+    if (j && j.ok === false) alert(j.error || "failed");
+  }catch(e){
+    alert("backend unreachable — run dashboard/start-server.sh");
   }
-  document.getElementById("stepper").innerHTML =
-    D.loop.map((s,i) => '<span class="step">' + esc(s) + '</span>' + (i < D.loop.length-1 ? '<span class="arr">→</span>' : '')).join("");
-  document.getElementById("updated").textContent = "board updated " + D.updated + " · data.js is the source of truth · edit it by chatting";
-  const COLS = [
-    {key:"idea",     title:"IDEAS",     sub:"you approve / comment"},
-    {key:"approved", title:"APPROVED",  sub:"queued for render"},
-    {key:"rendered", title:"RENDERED",  sub:"you pick → i push"},
-    {key:"pushed",   title:"PUSHED",    sub:"live on YT"},
-    {key:"dropped",  title:"DROPPED",   sub:"the pillar rule bites"}
-  ];
-  const board = document.getElementById("board");
-  for (const col of COLS) {
-    const items = D.ideas.filter(x => x.status === col.key);
-    const colEl = document.createElement("div");
-    let cards = items.map(cardHTML).join("");
-    if (!cards) cards = '<div class="card" style="opacity:.5"><h3>nothing here</h3><div class="notes">' +
-      (col.key === "idea" ? "drop ideas in chat — the bot lists them with deadlines + pillars." : "cards move here as things happen.") + '</div></div>';
-    colEl.innerHTML = '<div class="col-head">' + esc(col.title) + '<span class="n">' + items.length + '</span><span class="s">' + esc(col.sub) + '</span></div>' + cards;
-    board.appendChild(colEl);
+  poll();
+}
+
+function daysLeft(due){
+  if(!due) return null;
+  const d = new Date(due + "T00:00:00"); const t = new Date(); t.setHours(0,0,0,0);
+  return Math.round((d - t) / 86400000);
+}
+
+function runningTask(ideaId, kind){
+  return TASKS.find(t => t.idea_id === ideaId && t.kind === kind && t.status === "running");
+}
+function ideaTasks(ideaId){
+  return TASKS.filter(t => t.idea_id === ideaId);
+}
+
+/* ---------- capture/restore form state across re-renders ---------- */
+function captureInputs(){
+  const o = {};
+  document.querySelectorAll("[data-cap]").forEach(el => o[el.dataset.cap] = el.value);
+  o.__focus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.cap : null;
+  o.__scroll = window.scrollY;
+  return o;
+}
+function restoreInputs(o){
+  document.querySelectorAll("[data-cap]").forEach(el => { if (o[el.dataset.cap] !== undefined) el.value = o[el.dataset.cap]; });
+  if (o.__focus){ const el = document.querySelector('[data-cap="' + o.__focus + '"]'); if (el) el.focus(); }
+  window.scrollTo(0, o.__scroll || 0);
+}
+
+/* ---------- card ---------- */
+function cardHTML(it){
+  const t = it.thumb ? `<img class="thumb" src="${esc(it.thumb)}" alt="">` : "";
+  const dl = daysLeft(it.due);
+  let due = "";
+  if (it.due){
+    const cls = dl !== null && dl <= 1 ? "due today" : (dl !== null && dl <= 3 ? "due soon" : "due");
+    due = `<span class="${cls}">DUE ${esc(it.due)}${dl !== null ? " · T-" + Math.max(dl,0) : ""}</span>`;
   }
-  function cardHTML(x){
-    const p = D.pillars[x.pillar] || {label: x.pillar, color: "#ddd"};
-    const fmt = x.format === "LONG" ? "LONG-FORM · 1920×1080" : "SHORT · 1080×1920";
-    const badges = '<div class="badges"><span class="badge" style="background:' + p.color + '">' + esc(p.label) + '</span><span class="fmt">' + fmt + '</span></div>';
-    const comments = (x.comments||[]).map(c => '<div class="c"><b>' + esc(c.by) + '</b><span class="d">' + esc(c.date) + '</span><br>' + esc(c.text) + '</div>').join("");
-    const title = '<h3>#' + x.id + ' · ' + esc(x.title) + '</h3>';
-    const notes = x.notes ? '<p class="notes">' + esc(x.notes) + '</p>' : '';
-    const thumb = x.thumb ? '<img class="thumb" src="' + x.thumb + '" alt="">' : '';
-    if (x.status === "pushed") {
-      return '<article class="card">' + thumb + badges + title + notes +
-        (x.url ? '<a class="link" href="' + x.url + '" target="_blank">▶ watch on YT</a>' : '') +
-        (x.views ? '<div class="views">' + esc(x.views) + '</div>' : '') + comments + '</article>';
+  const notes = it.notes ? `<div class="notes">${esc(it.notes)}</div>` : "";
+  const comments = (it.comments || []).map(c =>
+    `<div class="comment"><b>${esc(c.by)} · ${esc(c.date)}</b><br>${esc(c.text)}</div>`).join("");
+  const yt = it.url ? `<a class="yt" href="${esc(it.url)}" target="_blank">▶ watch on YT</a>` : "";
+  const views = it.views ? `<div class="notes" style="margin-top:5px">📈 ${esc(it.views)}</div>` : "";
+
+  /* buttons per status (interactive mode only) */
+  let btns = "";
+  if (API_OK){
+    const row = [];
+    if (it.status === "idea" || it.status === "approved"){
+      row.push(`<button class="btn btn-approve" onclick="act('ideas/${it.id}/approve')">✓ APPROVE${it.status==="approved"?" (re-render)":""}</button>`);
+      if (it.status === "idea") row.push(`<button class="btn btn-drop" onclick="act('ideas/${it.id}/drop')">✕ drop</button>`);
     }
-    if (x.status === "rendered") {
-      return '<article class="card">' + thumb + badges + title + notes +
-        '<div class="hint">say "push #' + x.id + '" (or "push the rendered ones") → i publish on YT + larp on X</div>' + comments + '</article>';
-    }
-    if (x.status === "dropped") {
-      return '<article class="card dropped">' + badges + title + notes + comments + '</article>';
-    }
-    // idea | approved
-    const dl = daysLeft(x.due);
-    const due = dl === null ? "" : '<div class="due' + (dl <= 1 ? " urgent" : "") + '">DUE ' + esc(x.due) + ' · T-' + Math.max(dl, 0) + (dl < 0 ? " (LATE)" : "") + '</div>';
-    const hint = x.status === "approved"
-      ? '<div class="hint">approved — i render next. deadline holds.</div>'
-      : '<div class="hint">approve: "go #' + x.id + '" · comment: "#' + x.id + ': …"</div>';
-    return '<article class="card">' + badges + title + notes + due + comments + '<div style="height:8px"></div>' + hint + '</article>';
+    if (it.status === "rendered") row.push(`<button class="btn btn-push" onclick="act('ideas/${it.id}/push')">▶ PUSH to YT+X</button>`);
+    if (row.length) btns = `<div class="btnrow">${row.join("")}</div>`;
   }
-  document.getElementById("footer").innerHTML =
-    "pillars: cyber sec · AI models · auto pen testing — nothing else on this channel. " +
-    "pipeline: ideas → you approve/comment → i render → board updates → you pick → i push. " +
-    "views as of Dec 9. board edited by the bot whenever you chat. no cap.";
-})();
+
+  /* task badges + logs */
+  let badges = "";
+  const rt = runningTask(it.id, "render");
+  const pt = runningTask(it.id, "push");
+  if (rt) badges += `<div class="badge-task">🤖 agent rendering…</div>`;
+  if (pt) badges += `<div class="badge-task">🤖 agent pushing (YT+X)…</div>`;
+  const ts = ideaTasks(it.id);
+  if (ts.length && API_OK){
+    badges += `<details class="log"><summary>agent log (${ts.length} task${ts.length>1?"s":""})</summary>` +
+      ts.slice(0,3).map(x => `<b>${esc(x.kind)} · ${esc(x.status)} · ${esc(x.started||"")}</b><pre>${esc((x.log_tail||"").slice(-900))}</pre>`).join("") + `</details>`;
+  }
+
+  /* comment box */
+  let cbox = "";
+  if (API_OK){
+    cbox = `<div class="cbox"><input data-cap="c-${it.id}" placeholder="comment on this idea…" onkeydown="if(event.key==='Enter'){say(${it.id},this)}"><button class="btn btn-say" onclick="say(${it.id},this.parentNode.querySelector('input'))">say</button></div>`;
+  }
+
+  return `<div class="card"><div class="top">
+      <span class="badge ${PILLAR_CLS[it.pillar]||"b-short"}">${PILLAR_LBL[it.pillar]||it.pillar}</span>
+      <span class="badge ${it.format==="LONG"?"b-long":"b-short"}">${it.format==="LONG"?"LONG-FORM":"SHORT 10s"}</span>
+      <span class="badge b-short">#${it.id}</span>
+    </div>
+    <h3>${esc(it.title)}</h3>${due}${notes}${t}${comments}${views}${yt}${badges}${btns}${cbox}</div>`;
+}
+
+function say(id, input){
+  const v = input.value.trim();
+  if (!v) return;
+  input.value = "";
+  act(`ideas/${id}/comment`, "POST", {text: v});
+}
+
+/* ---------- render ---------- */
+function render(){
+  const b = BOARD; if (!b) return;
+  $("#updated").textContent = "updated " + (b.updated || "?");
+  const chip = $("#mode-chip");
+  chip.textContent = API_OK ? "LIVE BOARD · backend on" : "READ-ONLY · static copy (run start-server.sh)";
+  chip.className = "mode-chip " + (API_OK ? "mode-live" : "mode-ro");
+  $("#loop").innerHTML = (b.loop||[]).map((s,i) =>
+    `<span class="step">${i+1}. ${esc(s)}</span>` + (i < (b.loop||[]).length-1 ? `<span class="arrow">→</span>` : "")).join("");
+
+  const state = captureInputs();
+  $("#board").innerHTML = COLS.map(col => {
+    const items = b.ideas.filter(i => (i.status||"").toUpperCase() === col.key);
+    let head = "";
+    if (col.key === "IDEAS" && API_OK){
+      head = `<div class="form-card"><h3>➕ new idea</h3>
+        <label>title</label><input data-cap="new-title" placeholder="e.g. sql injection in 60 seconds">
+        <label>pillar</label><select data-cap="new-pillar"><option value="CYBER">CYBER SEC</option><option value="AI">AI MODELS</option><option value="PEN">AUTO PEN TESTS</option><option value="META">CHANNEL META</option></select>
+        <label>format</label><select data-cap="new-format"><option value="SHORT">SHORT (10s vertical)</option><option value="LONG">LONG-FORM</option></select>
+        <label>due</label><input data-cap="new-due" type="date">
+        <label>notes / spec</label><textarea data-cap="new-notes" placeholder="what's in the clip…"></textarea>
+        <div class="btnrow"><button class="btn btn-add" onclick="addIdea()">ADD IDEA</button></div></div>`;
+    }
+    return `<div class="col ${col.cls}">
+      <div class="col-head">${col.key}<span class="count">${items.length}</span></div>
+      <div class="col-body">${head}${items.map(cardHTML).join("")}</div></div>`;
+  }).join("");
+  restoreInputs(state);
+}
+
+function addIdea(){
+  const g = k => { const el = document.querySelector(`[data-cap="${k}"]`); return el ? el.value : ""; };
+  const title = g("new-title").trim();
+  if (!title){ alert("give it a title first"); return; }
+  document.querySelector('[data-cap="new-title"]').value = "";
+  document.querySelector('[data-cap="new-notes"]').value = "";
+  act("ideas", "POST", {title, pillar: g("new-pillar"), format: g("new-format"), due: g("new-due"), notes: g("new-notes")});
+}
+
+/* ---------- poll ---------- */
+async function poll(){
+  try{
+    const [b, t] = await Promise.all([
+      fetch("api/board").then(r => r.json()),
+      fetch("api/tasks").then(r => r.json())
+    ]);
+    if (b && b.ideas){ API_OK = true; BOARD = b; TASKS = Array.isArray(t) ? t : []; }
+  }catch(e){
+    API_OK = false; BOARD = window.DASH; TASKS = [];
+  }
+  const hash = JSON.stringify(BOARD ? BOARD.ideas : null) + "|" + TASKS.map(x => x.status).join(",");
+  if (hash !== lastHash){ lastHash = hash; render(); }
+}
+setInterval(poll, 6000);
+poll();
 </script>
 </body>
 </html>

@@ -4,3 +4,7 @@ out/
 *.log
 .DS_Storestaging/*.mp4
 queue/
+
+dashboard/.venv/
+dashboard/logs/
+dashboard/tasks.json
