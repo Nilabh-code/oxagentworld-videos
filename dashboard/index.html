@@ -114,11 +114,11 @@
 const PILLAR_LBL = {CYBER:"CYBER SEC", AI:"AI MODELS", PEN:"AUTO PEN TESTS", META:"CHANNEL META"};
 const PILLAR_CLS = {CYBER:"b-cyber", AI:"b-ai", PEN:"b-pen", META:"b-meta"};
 const COLS = [
-  {key:"IDEAS",     cls:"col-ideas",    },
-  {key:"APPROVED",  cls:"col-approved", },
-  {key:"RENDERED",  cls:"col-rendered", },
-  {key:"PUSHED",    cls:"col-pushed",   },
-  {key:"DROPPED",   cls:"col-dropped",  }
+  {key:"IDEA",     label:"IDEAS",    cls:"col-ideas",    },
+  {key:"APPROVED", label:"APPROVED", cls:"col-approved", },
+  {key:"RENDERED", label:"RENDERED", cls:"col-rendered", },
+  {key:"PUSHED",   label:"PUSHED",   cls:"col-pushed",   },
+  {key:"DROPPED",  label:"DROPPED",  cls:"col-dropped",  }
 ];
 
 let API_OK = false;
@@ -244,7 +244,7 @@ function render(){
   $("#board").innerHTML = COLS.map(col => {
     const items = b.ideas.filter(i => (i.status||"").toUpperCase() === col.key);
     let head = "";
-    if (col.key === "IDEAS" && API_OK){
+    if (col.key === "IDEA" && API_OK){
       head = `<div class="form-card"><h3>➕ new idea</h3>
         <label>title</label><input data-cap="new-title" placeholder="e.g. sql injection in 60 seconds">
         <label>pillar</label><select data-cap="new-pillar"><option value="CYBER">CYBER SEC</option><option value="AI">AI MODELS</option><option value="PEN">AUTO PEN TESTS</option><option value="META">CHANNEL META</option></select>
@@ -254,7 +254,7 @@ function render(){
         <div class="btnrow"><button class="btn btn-add" onclick="addIdea()">ADD IDEA</button></div></div>`;
     }
     return `<div class="col ${col.cls}">
-      <div class="col-head">${col.key}<span class="count">${items.length}</span></div>
+      <div class="col-head">${col.label||col.key}<span class="count">${items.length}</span></div>
       <div class="col-body">${head}${items.map(cardHTML).join("")}</div></div>`;
   }).join("");
   restoreInputs(state);
