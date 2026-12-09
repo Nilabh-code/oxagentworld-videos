@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OxAgentworld — content pipeline</title>
+<script src="data.js"></script>
+<style>
+  :root{
+    --ink:#141414; --cream:#f6f1e4; --paper:#fdf8ec; --orange:#F0561D;
+    --cyan:#7de3f4; --yellow:#ffd93b; --green:#4ade80; --red:#f87171;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:28px 24px 40px; color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background-color:var(--cream);
+    background-image:radial-gradient(circle, rgba(0,0,0,.12) 3px, transparent 3.5px);
+    background-size:28px 28px;
+  }
+  header{max-width:1240px; margin:0 auto 26px}
+  .title-card{
+    display:inline-block; background:var(--yellow); border:4px solid var(--ink);
+    border-radius:14px; box-shadow:8px 8px 0 var(--ink); padding:14px 22px;
+    transform:rotate(-1.2deg);
+  }
+  .title-card h1{margin:0; font-size:34px; font-weight:900; letter-spacing:1px; line-height:1.05}
+  .title-card .sub{font-family:ui-monospace,"JetBrains Mono",monospace; font-size:13px; letter-spacing:3px; font-weight:700; margin-top:4px}
+  .stepper{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-family:ui-monospace,monospace; font-size:12px}
+  .stepper .step{background:#fff; border:2px solid var(--ink); border-radius:999px; padding:4px 12px; box-shadow:3px 3px 0 var(--ink); font-weight:700}
+  .stepper .arr{font-weight:900; opacity:.55}
+  .howto{margin-top:14px; font-family:ui-monospace,monospace; font-size:13px; opacity:.9; line-height:2}
+  .howto b{background:var(--paper); border:2px solid var(--ink); border-radius:6px; padding:1px 7px; box-shadow:2px 2px 0 var(--ink); white-space:nowrap}
+  .updated{margin-top:8px; font-family:ui-monospace,monospace; font-size:12px; opacity:.6}
+  .board{max-width:1240px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(272px,1fr)); gap:22px; align-items:start}
+  .col-head{
+    display:inline-block; background:var(--ink); color:var(--cream); border:3px solid var(--ink);
+    border-radius:10px; box-shadow:4px 4px 0 rgba(20,20,20,.35); padding:6px 14px; margin-bottom:16px;
+    font-weight:800; font-size:14px; letter-spacing:1px; transform:rotate(-.8deg);
+  }
+  .col-head .n{background:var(--orange); color:#fff; border-radius:999px; padding:0 8px; margin-left:6px; font-size:12px}
+  .col-head .s{display:block; font-family:ui-monospace,monospace; font-weight:400; font-size:10px; letter-spacing:1px; opacity:.75; margin-top:2px}
+  .card{
+    background:#fff; border:3px solid var(--ink); border-radius:12px;
+    box-shadow:6px 6px 0 var(--ink); padding:14px; margin-bottom:18px; position:relative;
+  }
+  .card:nth-of-type(even){transform:rotate(.35deg)}
+  .card:nth-of-type(odd){transform:rotate(-.3deg)}
+  .card.dropped{opacity:.55}
+  .badges{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px}
+  .badge{display:inline-block; border:2px solid var(--ink); border-radius:999px; padding:2px 10px; font-family:ui-monospace,monospace; font-size:10px; font-weight:800; letter-spacing:1px}
+  .fmt{background:var(--paper); border:2px solid var(--ink); border-radius:999px; padding:2px 10px; font-family:ui-monospace,monospace; font-size:10px; font-weight:700; letter-spacing:1px}
+  .card h3{margin:2px 0 6px; font-size:16.5px; font-weight:900; line-height:1.25}
+  .notes{font-size:12.5px; line-height:1.45; opacity:.82; margin:0 0 8px}
+  .due{display:inline-block; font-family:ui-monospace,monospace; font-size:11px; font-weight:700; background:var(--paper); border:2px solid var(--ink); border-radius:6px; padding:2px 8px; box-shadow:2px 2px 0 var(--ink)}
+  .due.urgent{background:var(--red); color:#fff}
+  .comments{margin-top:10px; display:flex; flex-direction:column; gap:6px}
+  .c{background:var(--paper); border:2px solid var(--ink); border-radius:8px; padding:6px 10px; font-size:12px; box-shadow:3px 3px 0 var(--ink); line-height:1.4}
+  .c b{font-family:ui-monospace,monospace; font-size:10px; letter-spacing:1px}
+  .c .d{opacity:.6; font-family:ui-monospace,monospace; font-size:10px; margin-left:6px}
+  .hint{margin-top:10px; font-family:ui-monospace,monospace; font-size:10.5px; opacity:.6; letter-spacing:.5px; line-height:1.5}
+  .thumb{width:100%; border:3px solid var(--ink); border-radius:10px; box-shadow:4px 4px 0 var(--ink); display:block; margin-bottom:10px}
+  .link{color:var(--orange); font-weight:800; text-decoration:none; font-size:13px}
+  .link:hover{text-decoration:underline}
+  .views{font-family:ui-monospace,monospace; font-size:11px; opacity:.7; margin-top:6px}
+  footer{max-width:1240px; margin:30px auto 0; font-family:ui-monospace,monospace; font-size:11.5px; opacity:.6; line-height:1.7}
+  @media (max-width:760px){ body{padding:18px 12px 30px} .title-card h1{font-size:26px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="title-card">
+    <h1>OXAGENTWORLD</h1>
+    <div class="sub">CONTENT PIPELINE · NO CAP.</div>
+  </div>
+  <div class="stepper" id="stepper"></div>
+  <div class="howto">
+    you say: <b>go #1</b> = approve · <b>#3: make it about X</b> = comment · <b>push #13</b> or <b>push the rendered ones</b> = pick + push.
+    the bot does the rest and updates this board.
+  </div>
+  <div class="updated" id="updated"></div>
+</header>
+<main class="board" id="board"></main>
+<footer id="footer"></footer>
+<script>
+(function(){
+  const D = window.DASH;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const now = new Date();
+  function daysLeft(iso){
+    if(!iso) return null;
+    const d = new Date(iso + "T23:59:59");
+    return Math.ceil((d - now) / 86400000);
+  }
+  document.getElementById("stepper").innerHTML =
+    D.loop.map((s,i) => '<span class="step">' + esc(s) + '</span>' + (i < D.loop.length-1 ? '<span class="arr">→</span>' : '')).join("");
+  document.getElementById("updated").textContent = "board updated " + D.updated + " · data.js is the source of truth · edit it by chatting";
+  const COLS = [
+    {key:"idea",     title:"IDEAS",     sub:"you approve / comment"},
+    {key:"approved", title:"APPROVED",  sub:"queued for render"},
+    {key:"rendered", title:"RENDERED",  sub:"you pick → i push"},
+    {key:"pushed",   title:"PUSHED",    sub:"live on YT"},
+    {key:"dropped",  title:"DROPPED",   sub:"the pillar rule bites"}
+  ];
+  const board = document.getElementById("board");
+  for (const col of COLS) {
+    const items = D.ideas.filter(x => x.status === col.key);
+    const colEl = document.createElement("div");
+    let cards = items.map(cardHTML).join("");
+    if (!cards) cards = '<div class="card" style="opacity:.5"><h3>nothing here</h3><div class="notes">' +
+      (col.key === "idea" ? "drop ideas in chat — the bot lists them with deadlines + pillars." : "cards move here as things happen.") + '</div></div>';
+    colEl.innerHTML = '<div class="col-head">' + esc(col.title) + '<span class="n">' + items.length + '</span><span class="s">' + esc(col.sub) + '</span></div>' + cards;
+    board.appendChild(colEl);
+  }
+  function cardHTML(x){
+    const p = D.pillars[x.pillar] || {label: x.pillar, color: "#ddd"};
+    const fmt = x.format === "LONG" ? "LONG-FORM · 1920×1080" : "SHORT · 1080×1920";
+    const badges = '<div class="badges"><span class="badge" style="background:' + p.color + '">' + esc(p.label) + '</span><span class="fmt">' + fmt + '</span></div>';
+    const comments = (x.comments||[]).map(c => '<div class="c"><b>' + esc(c.by) + '</b><span class="d">' + esc(c.date) + '</span><br>' + esc(c.text) + '</div>').join("");
+    const title = '<h3>#' + x.id + ' · ' + esc(x.title) + '</h3>';
+    const notes = x.notes ? '<p class="notes">' + esc(x.notes) + '</p>' : '';
+    const thumb = x.thumb ? '<img class="thumb" src="' + x.thumb + '" alt="">' : '';
+    if (x.status === "pushed") {
+      return '<article class="card">' + thumb + badges + title + notes +
+        (x.url ? '<a class="link" href="' + x.url + '" target="_blank">▶ watch on YT</a>' : '') +
+        (x.views ? '<div class="views">' + esc(x.views) + '</div>' : '') + comments + '</article>';
+    }
+    if (x.status === "rendered") {
+      return '<article class="card">' + thumb + badges + title + notes +
+        '<div class="hint">say "push #' + x.id + '" (or "push the rendered ones") → i publish on YT + larp on X</div>' + comments + '</article>';
+    }
+    if (x.status === "dropped") {
+      return '<article class="card dropped">' + badges + title + notes + comments + '</article>';
+    }
+    // idea | approved
+    const dl = daysLeft(x.due);
+    const due = dl === null ? "" : '<div class="due' + (dl <= 1 ? " urgent" : "") + '">DUE ' + esc(x.due) + ' · T-' + Math.max(dl, 0) + (dl < 0 ? " (LATE)" : "") + '</div>';
+    const hint = x.status === "approved"
+      ? '<div class="hint">approved — i render next. deadline holds.</div>'
+      : '<div class="hint">approve: "go #' + x.id + '" · comment: "#' + x.id + ': …"</div>';
+    return '<article class="card">' + badges + title + notes + due + comments + '<div style="height:8px"></div>' + hint + '</article>';
+  }
+  document.getElementById("footer").innerHTML =
+    "pillars: cyber sec · AI models · auto pen testing — nothing else on this channel. " +
+    "pipeline: ideas → you approve/comment → i render → board updates → you pick → i push. " +
+    "views as of Dec 9. board edited by the bot whenever you chat. no cap.";
+})();
+</script>
+</body>
+</html>
